@@ -1,0 +1,32 @@
+server:
+  port: 8089
+spring:
+  main:
+    allow-circular-references: true
+  datasource:
+    type: com.alibaba.druid.pool.DruidDataSource
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      update-strategy: not_empty
+  type-aliases-package: com.ychs.web.*.entity
+jwt:
+  issuer: local-app
+  secret: ${JWT_SECRET}
+  expiration: 30
+logging:
+  pattern:
+    console: '%d{yyyy-MM-dd} [%thread] %-5level %logger- %msg%n'
+ignore:
+  url: /api/sysUser/login,/api/sysUser/getImage
+web:
+  uploadpath: ./uploads/
+  load-path: file:./uploads/
+app:
+  reset-password: ${RESET_PASSWORD}

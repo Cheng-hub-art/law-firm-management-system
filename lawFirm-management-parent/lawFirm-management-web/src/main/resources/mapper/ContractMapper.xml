@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ychs.web.contract.mapper.ContractMapper">
+
+    <!-- 时间段条件(按领用日期) -->
+    <sql id="dateRange">
+        <if test="param.startDate != null and param.startDate != ''">
+            and c.contract_date &gt;= #{param.startDate}
+        </if>
+        <if test="param.endDate != null and param.endDate != ''">
+            and c.contract_date &lt;= #{param.endDate}
+        </if>
+    </sql>
+
+    <!-- 合同列表 -->
+    <select id="getContractList" resultType="com.ychs.web.contract.entity.ContractVO">
+        select c.*, l.name as lawyer_name
+        from contract c
+        left join lawyer l on c.lawyer_id = l.id
+        where c.del_flag = 0
+        <if test="param.contractNo != null and param.contractNo != ''">
+            and c.contract_no like concat('%', #{param.contractNo}, '%')
+        </if>
+        <if test="param.clientName != null and param.clientName != ''">
+            and c.client_name like concat('%', #{param.clientName}, '%')
+        </if>
+        <if test="param.lawyerId != null">
+            and c.lawyer_id = #{param.lawyerId}
+        </if>
+        <if test="param.contractType != null">
+            and c.contract_type = #{param.contractType}
+        </if>
+        <if test="param.billingType != null and param.billingType != 0">
+            and c.billing_type = #{param.billingType}
+        </if>
+        <if test="param.status != null">
+            and c.status = #{param.status}
+        </if>
+        <include refid="dateRange"/>
+        order by c.contract_date desc, c.id desc
+    </select>
+
+    <!-- 管理费统计: 按案件类型+按月 (仅收据口径, 排除已解除) -->
+    <select id="manageFeeByType" resultType="com.ychs.web.contract.entity.StatsRowVO">
+        select c.contract_type as contractType,
+        date_format(c.contract_date, '%Y-%m') as month,
+        sum(ifnull(c.manage_fee, 0)) as amount,
+        count(*) as caseCount
+        from contract c
+        where c.del_flag = 0
+        and c.billing_type = 2
+        and c.status != 3
+        <include refid="dateRange"/>
+        group by c.contract_type, date_format(c.contract_date, '%Y-%m')
+        order by month, c.contract_type
+    </select>
+
+    <!-- 管理费统计: 按律师+按月 (仅收据口径) -->
+    <select id="manageFeeByLawyer" resultType="com.ychs.web.contract.entity.StatsRowVO">
+        select c.lawyer_id as lawyerId,
+        l.name as lawyerName,
+        date_format(c.contract_date, '%Y-%m') as month,
+        sum(ifnull(c.manage_fee, 0)) as amount,
+        count(*) as caseCount
+        from contract c
+        left join lawyer l on c.lawyer_id = l.id
+        where c.del_flag = 0
+        and c.billing_type = 2
+        and c.status != 3
+        <if test="param.lawyerId != null">
+            and c.lawyer_id = #{param.lawyerId}
+        </if>
+        <include refid="dateRange"/>
+        group by c.lawyer_id, l.name, date_format(c.contract_date, '%Y-%m')
+        order by c.lawyer_id, month
+    </select>
+
+    <!-- 收案汇总: billingType 0全部 1发票 2收据(不开票), 按案件类型+按月 -->
+    <select id="caseSummary" resultType="com.ychs.web.contract.entity.StatsRowVO">
+        select c.contract_type as contractType,
+        date_format(c.contract_date, '%Y-%m') as month,
+        count(*) as caseCount,
+        sum(ifnull(c.contract_amount, 0)) as amount
+        from contract c
+        where c.del_flag = 0
+        and c.status != 3
+        <if test="param.billingType != null and param.billingType != 0">
+            and c.billing_type = #{param.billingType}
+        </if>
+        <if test="param.contractType != null">
+            and c.contract_type = #{param.contractType}
+        </if>
+        <include refid="dateRange"/>
+        group by c.contract_type, date_format(c.contract_date, '%Y-%m')
+        order by month, c.contract_type
+    </select>
+
+    <!-- 律师个人归集: 按时间段, 律师+案件类型维度 -->
+    <select id="collectStats" resultType="com.ychs.web.contract.entity.StatsRowVO">
+        select c.lawyer_id as lawyerId,
+        l.name as lawyerName,
+        c.contract_type as contractType,
+        count(*) as caseCount,
+        sum(ifnull(c.contract_amount, 0)) as amount
+        from contract c
+        left join lawyer l on c.lawyer_id = l.id
+        where c.del_flag = 0
+        and c.status != 3
+        <if test="param.lawyerId != null">
+            and c.lawyer_id = #{param.lawyerId}
+        </if>
+        <include refid="dateRange"/>
+        group by c.lawyer_id, l.name, c.contract_type
+        order by c.lawyer_id, c.contract_type
+    </select>
+</mapper>

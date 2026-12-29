@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ychs.web.onboarding.mapper.OnboardingApplicationMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.ychs.web.onboarding.entity.OnboardingApplication">
+        <id column="id" property="id" />
+        <result column="name" property="name" />
+        <result column="gender" property="gender" />
+        <result column="birth_date" property="birthDate" />
+        <result column="nation" property="nation" />
+        <result column="political_status" property="politicalStatus" />
+        <result column="id_card" property="idCard" />
+        <result column="phone" property="phone" />
+        <result column="email" property="email" />
+        <result column="address" property="address" />
+        <result column="graduate_school" property="graduateSchool" />
+        <result column="major" property="major" />
+        <result column="education" property="education" />
+        <result column="practice_cert_no" property="practiceCertNo" />
+        <result column="qualification_get_date" property="qualificationGetDate" />
+        <result column="lawyer_type" property="lawyerType" />
+        <result column="part_time_company" property="partTimeCompany" />
+        <result column="business_specialty" property="businessSpecialty" />
+        <result column="hire_date" property="hireDate" />
+        <result column="photo_url" property="photoUrl" />
+        <result column="resume_url" property="resumeUrl" />
+        <result column="status" property="status" />
+        <result column="audit_by" property="auditBy" />
+        <result column="audit_time" property="auditTime" />
+        <result column="audit_comment" property="auditComment" />
+        <result column="lawyer_id" property="lawyerId" />
+        <result column="create_by" property="createBy" />
+        <result column="create_time" property="createTime" />
+        <result column="update_time" property="updateTime" />
+        <result column="del_flag" property="delFlag" />
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        id, name, gender, birth_date, nation, political_status, id_card, phone, email, address, graduate_school, major, education, practice_cert_no, qualification_get_date, lawyer_type, part_time_company, business_specialty, hire_date, photo_url, resume_url, status, audit_by, audit_time, audit_comment, lawyer_id, create_by, create_time, update_time, del_flag
+    </sql>
+
+</mapper>

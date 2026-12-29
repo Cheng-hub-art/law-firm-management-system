@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ychs.web.lawyer.mapper.LawyerCertificateMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.ychs.web.lawyer.entity.LawyerCertificate">
+        <id column="id" property="id" />
+        <result column="lawyer_id" property="lawyerId" />
+        <result column="cert_name" property="certName" />
+        <result column="cert_get_date" property="certGetDate" />
+        <result column="file_url" property="fileUrl" />
+        <result column="create_time" property="createTime" />
+        <result column="update_time" property="updateTime" />
+        <result column="remark" property="remark" />
+        <result column="del_flag" property="delFlag" />
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        id, lawyer_id, cert_name, cert_get_date, file_url, create_time, update_time, remark, del_flag
+    </sql>
+
+</mapper>

@@ -1,0 +1,4 @@
+spring:
+  profiles:
+#    它表示在没有其他更高优先级配置覆盖的情况下，当前激活的是 test 环境。
+    active: test

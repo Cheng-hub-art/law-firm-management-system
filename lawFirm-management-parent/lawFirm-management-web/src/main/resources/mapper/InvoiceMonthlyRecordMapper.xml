@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ychs.web.contract.mapper.InvoiceMonthlyRecordMapper">
+    <!-- 发票明细: 按月按律师, WITH ROLLUP 自动带合计行 -->
+    <select id="invoiceDetailStats" resultType="com.ychs.web.contract.entity.InvoiceDetailVO">
+        select i.bill_month as month,
+        i.lawyer_id as lawyerId,
+        l.name as lawyerName,
+        sum(ifnull(i.invoice_amount, 0)) as invoiceAmount
+        from invoice_monthly_record i
+        left join lawyer l on i.lawyer_id = l.id
+        where i.del_flag = 0
+        <if test="param.year != null and param.year != ''">
+            and i.bill_month like concat(#{param.year}, '-%')
+        </if>
+        <if test="param.month != null and param.month != ''">
+            and i.bill_month = #{param.month}
+        </if>
+        <if test="param.lawyerId != null">
+            and i.lawyer_id = #{param.lawyerId}
+        </if>
+        group by i.bill_month, i.lawyer_id, l.name with rollup
+    </select>
+</mapper>

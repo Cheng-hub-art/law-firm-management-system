@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ychs.web.lawyer.mapper.LawyerLegalConsultMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.ychs.web.lawyer.entity.LawyerLegalConsult">
+        <id column="id" property="id" />
+        <result column="lawyer_id" property="lawyerId" />
+        <result column="company_name" property="companyName" />
+        <result column="service_content" property="serviceContent" />
+        <result column="contract_url" property="contractUrl" />
+        <result column="start_date" property="startDate" />
+        <result column="end_date" property="endDate" />
+        <result column="create_time" property="createTime" />
+        <result column="update_time" property="updateTime" />
+        <result column="remark" property="remark" />
+        <result column="del_flag" property="delFlag" />
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        id, lawyer_id, company_name, service_content, contract_url, start_date, end_date, create_time, update_time, remark, del_flag
+    </sql>
+
+</mapper>
