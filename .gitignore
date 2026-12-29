@@ -1,0 +1,36 @@
+# Local configuration and credentials
+.env
+.env.*
+application-*.yml
+application-*.yaml
+application-*.properties
+GeneratorMySQL.java
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+*.sql
+*.zip
+*.log
+logs/
+uploads/
+
+# Build output and IDE files
+node_modules/
+dist/
+target/
+coverage/
+.idea/
+.vscode/
+*.iml
+*.tsbuildinfo
+.DS_Store
+Thumbs.db
+
+# Keep local documents outside the source tree private
+/*
+!/.gitignore
+!/README.md
+!/lawFirm-management-parent/
+!/LawFirmManagement-web/
